@@ -83,38 +83,40 @@ builtins.toJSON {
     "editorGhostText.foreground" = p.base03;
     "editorGhostText.background" = alpha p.ghost_text_bg "88";
 
-    # Workbench chrome — all on the deep-plum bg_code base
-    "editorGroupHeader.tabsBackground" = p.bg_code;
+    # Workbench chrome — black, blending into the editor surface. (The plum
+    # bg_code base is kept only for raised popups/widgets below, so the window
+    # reads as uniformly black while overlays still lift off it.)
+    "editorGroupHeader.tabsBackground" = p.bg_editor;
     "editorGroup.border" = p.bg_header;
-    "titleBar.activeBackground" = p.bg_code;
+    "titleBar.activeBackground" = p.bg_editor;
     "titleBar.activeForeground" = p.base05;
-    "titleBar.inactiveBackground" = p.bg_code;
+    "titleBar.inactiveBackground" = p.bg_editor;
     "titleBar.inactiveForeground" = p.base03;
-    "activityBar.background" = p.bg_code;
+    "activityBar.background" = p.bg_editor;
     "activityBar.foreground" = p.base0D;
     "activityBar.inactiveForeground" = p.base03;
     "activityBar.activeBorder" = p.base0D;
     "activityBarBadge.background" = p.base0D;
     "activityBarBadge.foreground" = p.bg_code;
-    "sideBar.background" = p.bg_code;
+    "sideBar.background" = p.bg_editor;
     "sideBar.foreground" = p.base05;
     "sideBarTitle.foreground" = p.base04;
-    "sideBarSectionHeader.background" = p.bg_header;
+    "sideBarSectionHeader.background" = p.bg_editor;
     "sideBarSectionHeader.foreground" = p.base05;
 
     # Tabs — active tab blends into the black editor; inactive tabs read as
     # plum chrome, matching the tab bar.
     "tab.activeBackground" = p.bg_editor;
     "tab.activeForeground" = p.base0B;
-    "tab.inactiveBackground" = p.bg_code;
+    "tab.inactiveBackground" = p.bg_editor;
     "tab.inactiveForeground" = p.base03;
     "tab.activeBorderTop" = p.base0D;
-    "tab.border" = p.bg_code;
+    "tab.border" = p.bg_editor;
 
-    # Status bar (lualine c: bg_code + amber fg)
-    "statusBar.background" = p.bg_code;
+    # Status bar (lualine c: amber fg on black chrome)
+    "statusBar.background" = p.bg_editor;
     "statusBar.foreground" = p.base08;
-    "statusBar.noFolderBackground" = p.bg_code;
+    "statusBar.noFolderBackground" = p.bg_editor;
     "statusBar.debuggingBackground" = p.base0E;
     "statusBar.debuggingForeground" = p.bg_code;
     "statusBarItem.remoteBackground" = p.base0D;
@@ -156,7 +158,7 @@ builtins.toJSON {
     "textLink.activeForeground" = p.base0D;
 
     # Panel / terminal
-    "panel.background" = p.bg_code;
+    "panel.background" = p.bg_editor;
     "panel.border" = p.bg_header;
     "panelTitle.activeForeground" = p.base05;
     "panelTitle.inactiveForeground" = p.base03;
