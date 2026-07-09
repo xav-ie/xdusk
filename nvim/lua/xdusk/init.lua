@@ -54,7 +54,7 @@ function M.setup()
 		SpecialKey = { fg = p.base03 },
 		TooLong = { fg = p.base08 },
 		Underlined = { fg = p.base08 },
-		Visual = { bg = "#38154f" },
+		Visual = { bg = p.selection_bg },
 		VisualNOS = { fg = p.base08 },
 		WarningMsg = { fg = p.base08 },
 		WildMenu = { fg = p.base08, bg = p.base0A },
@@ -718,21 +718,21 @@ function M.setup()
 		NeogitDiffContext = { link = "Normal" },
 		NeogitDiffContextHighlight = { link = "Normal" },
 		NeogitDiffContextCursor = { link = "Normal" },
-		-- Neogit's status buffer inherits CursorLine (= base01 #603090).
+		-- Neogit's status buffer inherits CursorLine (= base01).
 		-- That reads as a flat dark plum on top of the transparent base and
 		-- doesn't pop. Brighter, more saturated violet for the active row.
-		NeogitCursorLine = { bg = "#7e3aba" },
+		NeogitCursorLine = { bg = p.accent_violet_bright },
 		-- Darker tinted bg than Neogit's defaults so add/delete rows don't
 		-- compete with code colors. fg stays green/red on all variants —
 		-- only NeogitHunkHeader*Highlight/Cursor switches to golden for the
 		-- "this hunk is active" cue.
-		NeogitDiffAdd = { bg = "#0e2810", fg = p.base0B },
-		NeogitDiffAddHighlight = { bg = "#0e2810", fg = p.base0B, bold = true },
-		NeogitDiffAddCursor = { bg = "#0e2810", fg = p.base0B, bold = true },
+		NeogitDiffAdd = { bg = p.neogit_add_bg, fg = p.base0B },
+		NeogitDiffAddHighlight = { bg = p.neogit_add_bg, fg = p.base0B, bold = true },
+		NeogitDiffAddCursor = { bg = p.neogit_add_bg, fg = p.base0B, bold = true },
 		NeogitDiffAdditions = { fg = p.base0B },
-		NeogitDiffDelete = { bg = "#3a1212", fg = p.delete_fg },
-		NeogitDiffDeleteHighlight = { bg = "#3a1212", fg = p.delete_fg, bold = true },
-		NeogitDiffDeleteCursor = { bg = "#3a1212", fg = p.delete_fg, bold = true },
+		NeogitDiffDelete = { bg = p.neogit_del_bg, fg = p.delete_fg },
+		NeogitDiffDeleteHighlight = { bg = p.neogit_del_bg, fg = p.delete_fg, bold = true },
+		NeogitDiffDeleteCursor = { bg = p.neogit_del_bg, fg = p.delete_fg, bold = true },
 		NeogitDiffDeletions = { fg = p.delete_fg },
 		-- Word-diff (intra-line changed words). Underline + colored squiggle
 		-- color (sp) instead of bold + colored fg, so the changed token reads

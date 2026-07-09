@@ -27,8 +27,8 @@ return {
 	command = mode(p.base0C), -- yellow
 	terminal = mode(p.base09), -- cyan-blue
 	inactive = {
-		a = { bg = "NONE", fg = p.base03, gui = "bold" },
-		b = { bg = "NONE", fg = p.base03 },
-		c = { bg = "NONE", fg = p.base03 },
+		a = { bg = p.base00, fg = p.base03, gui = "bold" },
+		b = { bg = p.base00, fg = p.base03 },
+		c = { bg = p.base00, fg = p.base03 },
 	},
 }

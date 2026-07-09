@@ -8,7 +8,7 @@
 # The 16 base slots follow the base16 convention; the named accents below cover
 # the per-plugin tuning layered on top. `base00` is "NONE" (transparent /
 # terminal-defined) in Neovim; the VS Code generator substitutes a concrete
-# background (bg_code) since VS Code has no transparent-terminal concept.
+# background (bg_editor) since VS Code has no transparent-terminal concept.
 {
   # base16 slots ------------------------------------------------------------
   base00 = "NONE"; # background (transparent / terminal-defined)
@@ -48,6 +48,12 @@
   statusline_b = "#420f24"; # deep wine: lualine section b / selection bg
   ghost_text_bg = "#143a18"; # muted dark green: cursortab ghost-text bg
   deletion_bg = "#5a1a1a"; # dark red: cursortab deletion bg
+
+  # Shared between both editors — kept named so Neovim and VS Code can't drift.
+  selection_bg = "#38154f"; # visual/editor selection (violet-plum)
+  accent_violet_bright = "#7e3aba"; # brighter violet: Neogit active row, VS Code button hover
+  neogit_add_bg = "#0e2810"; # Neogit diff add row background (dark green)
+  neogit_del_bg = "#3a1212"; # Neogit diff delete row background (dark red)
 
   border = "#a89984"; # floating window border
   diag_quote = "#61afef"; # quoted text inside diagnostic floats

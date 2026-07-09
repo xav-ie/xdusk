@@ -8,9 +8,10 @@
 #                           like Neovim's @lsp.type.* captures)
 #   tokenColors          -> TextMate scopes (fallback / non-LSP grammars)
 #
-# base00 is transparent in Neovim; here the editor background resolves to
-# bg_code (#200020), the deep plum that already backs code blocks and the
-# statusline in the Neovim theme.
+# base00 is transparent in Neovim; here the editor/terminal surfaces resolve to
+# bg_editor (black) — the ghostty background that paints through base00 — while bg_code
+# (deep plum) is reserved for raised chrome (popups, widgets), exactly as the
+# statusline/popups use it in the Neovim theme.
 { lib, palette }:
 let
   p = palette;
@@ -31,7 +32,7 @@ builtins.toJSON {
     "editorLineNumber.foreground" = alpha p.base04 "77";
     "editorLineNumber.activeForeground" = p.base04;
     "editorCursor.foreground" = p.base05;
-    "editor.selectionBackground" = "#38154f";
+    "editor.selectionBackground" = p.selection_bg;
     "editor.selectionHighlightBackground" = alpha p.base01 "55";
     "editor.lineHighlightBackground" = alpha p.base01 "33";
     "editor.wordHighlightBackground" = alpha p.base01 "44";
@@ -104,8 +105,9 @@ builtins.toJSON {
     "sideBarSectionHeader.background" = p.bg_editor;
     "sideBarSectionHeader.foreground" = p.base05;
 
-    # Tabs — active tab blends into the black editor; inactive tabs read as
-    # plum chrome, matching the tab bar.
+    # Tabs — both active and inactive tabs sit on the black editor surface;
+    # the active tab is distinguished by its top border and foreground, not a
+    # background fill.
     "tab.activeBackground" = p.bg_editor;
     "tab.activeForeground" = p.base0B;
     "tab.inactiveBackground" = p.bg_editor;
@@ -142,7 +144,7 @@ builtins.toJSON {
     "dropdown.border" = p.border;
     "button.background" = p.base0D;
     "button.foreground" = p.bg_code;
-    "button.hoverBackground" = "#7e3aba";
+    "button.hoverBackground" = p.accent_violet_bright;
     "badge.background" = p.base0D;
     "badge.foreground" = p.bg_code;
     "progressBar.background" = p.base0D;
@@ -150,7 +152,7 @@ builtins.toJSON {
     # Global accents
     "focusBorder" = p.base0D;
     "foreground" = p.base05;
-    "selection.background" = "#38154f";
+    "selection.background" = p.selection_bg;
     "descriptionForeground" = p.base03;
     "errorForeground" = p.base08;
     "icon.foreground" = p.base04;
@@ -197,7 +199,7 @@ builtins.toJSON {
     "scrollbarSlider.hoverBackground" = alpha p.base01 "88";
     "scrollbarSlider.activeBackground" = alpha p.base0D "88";
     "minimap.findMatchHighlight" = p.base0A;
-    "minimap.selectionHighlight" = "#38154f";
+    "minimap.selectionHighlight" = p.selection_bg;
 
     # Breadcrumbs
     "breadcrumb.foreground" = p.base03;
