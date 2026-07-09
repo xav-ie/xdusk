@@ -20,6 +20,11 @@
   "categories": [
     "Themes"
   ],
+  "files": [
+    "themes",
+    "README.md",
+    "LICENSE"
+  ],
   "keywords": [
     "theme",
     "color-theme",

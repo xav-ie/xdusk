@@ -1,0 +1,71 @@
+name: Release
+
+# Cut a release by pushing a version tag, e.g. `git tag v0.2.0 && git push --tags`.
+# Builds both editor outputs from the shared palette, packages the VS Code theme
+# into a .vsix, and publishes a GitHub Release with the .vsix + Neovim plugin
+# tarball attached. Marketplace / Open VSX publishing is optional: those steps
+# run only when the matching secret (VSCE_PAT / OVSX_PAT) is present.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write # create the GitHub Release + upload assets
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+
+      - name: Build outputs from the shared palette
+        run: |
+          nix build --no-write-lock-file --out-link result-vscode .#vscode
+          nix build --no-write-lock-file --out-link result-nvim .#nvim
+
+      - name: Assemble the VS Code extension
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          ext="result-vscode/share/vscode/extensions/xdusk.xdusk"
+          mkdir -p pkg
+          cp -rL "$ext"/. pkg/
+          cp README.md LICENSE pkg/
+          # Sync the packaged version to the release tag (the flake pins 0.1.0).
+          tmp="$(mktemp)"
+          nix run nixpkgs#jq -- --arg v "$version" '.version = $v' pkg/package.json > "$tmp"
+          mv "$tmp" pkg/package.json
+
+      - name: Package .vsix
+        run: |
+          ( cd pkg && nix run nixpkgs#vsce -- package --no-dependencies --out "../xdusk-${VERSION}.vsix" )
+
+      - name: Package the Neovim plugin tarball
+        run: |
+          cp -rL result-nvim "xdusk-nvim-${VERSION}"
+          tar czf "xdusk-nvim-${VERSION}.tar.gz" "xdusk-nvim-${VERSION}"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "xdusk ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            "xdusk-${VERSION}.vsix" \
+            "xdusk-nvim-${VERSION}.tar.gz"
+
+      - name: Publish to the VS Code Marketplace
+        if: ${{ env.VSCE_PAT != '' }}
+        run: nix run nixpkgs#vsce -- publish --packagePath "xdusk-${VERSION}.vsix" --pat "$VSCE_PAT"
+
+      - name: Publish to Open VSX
+        if: ${{ env.OVSX_PAT != '' }}
+        run: nix shell nixpkgs#nodejs --command npx --yes ovsx publish "xdusk-${VERSION}.vsix" --pat "$OVSX_PAT"
