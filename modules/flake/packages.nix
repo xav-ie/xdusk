@@ -45,10 +45,17 @@
             cp ${themeJson} "$ext/themes/xdusk-color-theme.json"
             cp ${inputs.self + "/vscode/package.json"} "$ext/package.json"
           '';
+
+      # herdr theme fragment: the generated `[theme.custom]` override block a
+      # herdr config.toml can include verbatim (or a consumer can splice via
+      # `xdusk.lib.herdrTheme`).
+      herdr = pkgs.writeText "herdr-xdusk.toml" (
+        import (inputs.self + "/lib/herdr-theme.nix") { inherit lib palette; }
+      );
     in
     {
       packages = {
-        inherit nvim vscode;
+        inherit nvim vscode herdr;
         default = nvim;
       };
     };
